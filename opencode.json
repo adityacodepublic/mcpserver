@@ -15,7 +15,7 @@
     "fast-play": {
       "type": "local",
       "command": ["npx", "@tontoko/fast-playwright-mcp"],
-      "enabled": true
+      "enabled": false
     }
   }
 }
