@@ -1,10 +1,30 @@
 ---
 name: agent-browser
-description: Automates browser interactions for web testing, form filling, screenshots, and data extraction. Use when the user needs to navigate websites, interact with web pages, fill forms, take screenshots, test web applications, or extract information from web pages.
+description: Automates browser interactions for browser use, form filling, screenshots, and data extraction. Use when the user needs to navigate websites, interact with web pages, fill forms, take screenshots, test web applications, or extract information from web pages.
 allowed-tools: Bash(agent-browser:*)
 ---
 
 # Browser Automation with agent-browser
+
+## Prerequisites (Required for each new session)
+
+Before starting any new browser automation tasks/work/session, you MUST:
+
+1. **Start the CDP browser** by running:
+
+   ```bash
+   node D:\Adu\col\js\project\mcpserver\src\launch-chrome-standalone.cjs
+   ```
+
+2. **Connect to the browser** on port 9222:
+
+   ```bash
+   agent-browser connect 9222
+   ```
+
+3. Then proceed with your browser tasks.
+
+> Note: This start and connect sequence only needs to be done once at the beginning of a fresh new session.
 
 ## Quick start
 
@@ -323,25 +343,26 @@ agent-browser record stop                 # Save recording
 
 For detailed patterns and best practices, see:
 
-| Reference | Description |
-|-----------|-------------|
-| [references/snapshot-refs.md](references/snapshot-refs.md) | Ref lifecycle, invalidation rules, troubleshooting |
+| Reference                                                            | Description                                               |
+| -------------------------------------------------------------------- | --------------------------------------------------------- |
+| [references/snapshot-refs.md](references/snapshot-refs.md)           | Ref lifecycle, invalidation rules, troubleshooting        |
 | [references/session-management.md](references/session-management.md) | Parallel sessions, state persistence, concurrent scraping |
-| [references/authentication.md](references/authentication.md) | Login flows, OAuth, 2FA handling, state reuse |
-| [references/video-recording.md](references/video-recording.md) | Recording workflows for debugging and documentation |
-| [references/proxy-support.md](references/proxy-support.md) | Proxy configuration, geo-testing, rotating proxies |
+| [references/authentication.md](references/authentication.md)         | Login flows, OAuth, 2FA handling, state reuse             |
+| [references/video-recording.md](references/video-recording.md)       | Recording workflows for debugging and documentation       |
+| [references/proxy-support.md](references/proxy-support.md)           | Proxy configuration, geo-testing, rotating proxies        |
 
 ## Ready-to-use templates
 
 Executable workflow scripts for common patterns:
 
-| Template | Description |
-|----------|-------------|
-| [templates/form-automation.sh](templates/form-automation.sh) | Form filling with validation |
-| [templates/authenticated-session.sh](templates/authenticated-session.sh) | Login once, reuse state |
-| [templates/capture-workflow.sh](templates/capture-workflow.sh) | Content extraction with screenshots |
+| Template                                                                 | Description                         |
+| ------------------------------------------------------------------------ | ----------------------------------- |
+| [templates/form-automation.sh](templates/form-automation.sh)             | Form filling with validation        |
+| [templates/authenticated-session.sh](templates/authenticated-session.sh) | Login once, reuse state             |
+| [templates/capture-workflow.sh](templates/capture-workflow.sh)           | Content extraction with screenshots |
 
 Usage:
+
 ```bash
 ./templates/form-automation.sh https://example.com/form
 ./templates/authenticated-session.sh https://app.example.com/login
@@ -351,6 +372,7 @@ Usage:
 ## HTTPS Certificate Errors
 
 For sites with self-signed or invalid certificates:
+
 ```bash
 agent-browser open https://localhost:8443 --ignore-https-errors
 ```
